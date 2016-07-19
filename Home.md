@@ -14,7 +14,7 @@
 - consider design by contract including precondition and postconditions and test against these
 - reduce the attack surface by removing unnecessary code / libraries  endpoints, remove demo enabling code, default passwords etc.
 - minimise integrations and use of 3rd party dependencies
-- favour modularity, single responsibility and microservice architecture
+- favour modularity, [single responsibility](https://blog.8thlight.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html) and microservice architecture
 - favour using established libraries and frameworks over rolling own BUT import only trustworthy software and verify its integrity
 - never allow direct access to the OS from the application
 - avoid the use of shared variables / globals
