@@ -1,0 +1,179 @@
+## Development process
+
+- security should be part of the agile delivery process and be applied per story
+- enforce protected branches
+- enforce reviews via pull requests
+- require signed commits
+- have a well defined code review process
+
+## Application design
+
+- favour simple systems - these are easier to secure
+- clean code is easier to understand and reason with
+- consider using strongly typed languages e.g. Scala, Java, TypeScript
+- consider design by contract including precondition and postconditions and test against these
+- reduce the attack surface by removing unnecessary code / libraries  endpoints, remove demo enabling code, default passwords etc.
+- minimise integrations and use of 3rd party dependencies
+- favour modularity, single responsibility and microservice architecture
+- favour using established libraries and frameworks over rolling own BUT import only trustworthy software and verify its integrity
+- never allow direct access to the OS from the application
+- avoid the use of shared variables / globals
+- prefer immutability
+- avoid nulls (and other meaningless values such as empty string or NaN)
+- always initialise variables
+- circuit breaker design pattern
+
+## Testing
+
+- favour TDD to ensure good test coverage and design
+- use CI and ensure good automated unit, integration, acceptance, smoke, performance, security tests
+- pen test always required for new services or significant changes, but there should be few if any surprises
+- ensure you have fast, repeatable deploys
+- use a version of chaos monkey to test random instance failures
+- monitor for security advisories and patches
+
+## Running application
+
+- always use HTTPS
+- web applications must use a properly configured WAF e.g. NAXSI
+- remove unnecessary functionality and code
+- if exceptions occur, fail securely
+- monitor metrics e.g. Google Analytics
+- create audit for successful and unsuccessful login attempts, unsuccessful authorisation attempts, logouts etc.
+- disable unused HTTP methods
+- restrict the web server to running with the minimum set of privileges
+- isolate dev environments from production network, and allow access to dev only authorised users (dev environments can be a common attack vector)
+
+## Validation
+
+- server-side validation of all inputs, including headers, cookies, redirects
+- all validation failures should result in input rejection
+- validate data type / length / range / allowed chars
+- always re-validate previously entered form data in case it has been surreptitiously altered
+- test validation failures are as expected
+
+## Cookies
+
+- use secure, signed, httpOnly, encrypted cookies when possible (and mandatory if it contains account information)
+- do not put sensitive information in 3rd party cookies
+
+## Error handling and logging
+
+- log all validation, authentication and access failures, system exceptions.
+- use a cryptographic hash to validate log integrity
+- do not log sensitive information (e.g. account information or session identifiers)
+- ensure no debugging / stack traces are displayed to the end user
+- use generic error messages and custom error pages
+- restrict access to logs
+- ensure a mechanism exists to conduct log analysis
+
+## Data protection
+
+- understand the data that will be used (try to minimise it), its retention and removal policy. Be aware of the Data Protection Act.
+- understand who will be accessing the service / data, using what devices via what networks / 3rd party services
+- link up the the data assurance team
+- do not store passwords, connection strings etc. in plain text
+- restrict users to only being able to view the data they need
+- don’t allow bulk datasets to be downloaded or too much data made visible on a page
+- rate limit access to large datasets and record access attempts (also limit the number of transactions a user or device can perform in a given time period)
+- do not provide interfaces that allow arbitrary querying of data
+- favour use of database schemas, even for noSQL databases such as MongoDB
+- avoid caching data within services unless necessary
+- protect caches / temp files containing sensitive data from unauthorised usage and purge them ASAP
+- use synchronous cryptography (shared secret) e.g. AES to encrypt / decrypt your own data if its sensitive. Ensure the shared key is held securely and separately to the data
+- ensure that any proxies etc that decrypt data are secure and monitored
+- disable autocomplete on forms for sensitive fields, including passwords
+- disable client-side caching for pages containing sensitive data by using "Cache-Control: no-store" and "Pragma: no-cache"
+- anonymise data sent to reporting tools, used as test data etc.
+- encrypt partially completed forms under a key held by the user
+- the application should connect to the data store with different credentials for each ‘trust distinction’ e.g. user, read-only, admin, guest
+- transform ‘complex’ file formats (e.g. spreadsheets) into simpler formats that cannot have malicious code
+
+## Authentication / authorisation
+
+- use centralised authentication controls, favour SSO
+- all authentication controls should fail securely
+- authentication failure should give no information as to which part failed - all error responses should be generic and the same
+- separate authentication and authorisation from the resource that is being requested
+- use a password strength meter when creating a new password
+- require passwords to be of a minimum length and complexity (understand password entropy which is a function of the symbol set used, uppercase / lowercase and length)
+- admin / account management functions should be particularly secure
+- any credential store should only use cryptographically strong one-way salted hashes that don’t allow brute-force attacks. (use bcrypt, scrypt or PBKDF2)
+- salt length should be at least 128 bits and can be stored in db (prevents rainbow attacks)
+- can also have ‘pepper’ - like a private key, not stored in the db, generated from a variety of values
+- password reset links should be time-limited
+- prevent a user reusing a password
+- notify users when a password reset occurs
+- indicate the last attempted login to a user
+- enforce the changing of temporary passwords when they are used
+- disable remember me and do not allow the client to store credentials
+- re-authenticate users before performing any critical operation or uploading files
+- more secure: use multi-factor authentication (MFA / 2FA) to obtain one-time passwords (OTP). Favour Google Authenticator, Authy etc. over SMS (which has weak encryption standards that allow for man-in-the-middle attacks)
+- require captcha after e.g. 2 login failures; thereafter lock the account
+- enable all users to be force logged out (e.g. invalidating all session cookies)
+- be prepared to change the hashing mechanism; ensure you can do it in the fly when users need to log in
+- investigate browser fingerprinting for very sensitive access
+
+## Session management
+
+- sessionIDs should be unique, non guessable and non-sequential and suitably long
+- favour httpOnly, secure, signed, encrypted session cookies for the storage of small, non-sensitive session data
+- set the path and domain for cookies to a suitably restricted value
+- session inactivity timeout should be as short as possible
+- larger datasets or sensitive data should be stored on the server
+- clear out expired server-side session data frequently
+- logout should always be available and terminate the session immediately
+- do not allow concurrent logins for the same user id
+- session identifiers should only be in the HTTP cookie header (not in a GET request or anywhere else)
+- generate a new session identifier periodically (to reduce impact of session hijacking)
+- for sensitive data require per request rather than per session tokens
+
+## Integration
+
+- ensure there are schemas for all integration points wherever possible
+- validate input against well defined / well tested schema and fail securely if necessary
+- do not allow the sender to send an unreasonable frequency or size of data packets; rate limit inputs and check payload size
+
+## Communication security
+
+- implement transport encryption for the transmission of all sensitive information and supplement with encryption of the payload if necessary
+- TLS certificates should be valid and have the correct domain name, not be expired, and be installed with intermediate certificates when required
+- specify character encodings for all connections
+- filter parameters containing sensitive info in the HTTP referer header when linking to external sites
+
+## File uploads
+
+- require authentication first if possible
+- check file type, characters, size etc.
+- virus / malware scan
+- turn of exec privileges on file upload directories and ensure file is read-only
+- never send the absolute file path to the client
+
+## REST / API security
+
+## Mitigations
+
+- Content Security Policy (CSP); protect against XSS, CSRF using client-side (XSS Auditor and X-XSS-Protection) and server-side techniques (escaping)
+- HTTP Strict Transport Security (HSTS)
+- HTTP public key pinning (HPKP)
+- Don’t allow frames
+
+Client certs?
+
+## Tech specific libraries
+
+- Node
+    - Lusca
+    - helmet
+    - node security project (nsp)
+
+## Useful resources and books
+
+- Security for Web Developers http://my.safaribooksonline.com/9781491928684
+- OWASP secure coding practices https://www.owasp.org/images/0/08/OWASP_SCP_Quick_Reference_Guide_v2.pdf
+- Being secure and agile https://youtu.be/txEWO4uyVnY?list=PLEx5khR4g7PIBIQHkNnOyRy2kclkq25Bh, https://speakerdeck.com/bruntonspall/being-secure-and-agile
+- Enterprise security decisions https://www.cesg.gov.uk/guidance/security-considerations-common-enterprise-it-decisions
+- passwords https://www.cesg.gov.uk/guidance/password-guidance-simplifying-your-approach
+- 10 steps to cyber security https://www.cesg.gov.uk/10-steps-cyber-security
+- Protecting bulk and personal data https://www.cesg.gov.uk/guidance/protecting-bulk-personal-data, https://www.cesg.gov.uk/articles/keeping-bulk-personal-data-safe
+- Security Design Principles for Digital Services https://www.cesg.gov.uk/guidance/security-design-principles-digital-services-0
