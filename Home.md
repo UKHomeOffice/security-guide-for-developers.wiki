@@ -136,9 +136,9 @@
 
 ## Integration
 
-- ensure there are schemas for all integration points wherever possible
-- validate input against well defined / well tested schema and fail securely if necessary
-- do not allow the sender to send an unreasonable frequency or size of data packets; rate limit inputs and check payload size
+- ensure there is a clear, tightly defined schema using e.g. [JSON Schema](http://json-schema.org/) for each integration point and ensure all input is validated against this schema
+- automated tests should verify that messages conform to the expect schema for each integration point
+- rate limit inputs and check payload size
 
 ## Communication security
 
