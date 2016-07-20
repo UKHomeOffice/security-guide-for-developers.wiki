@@ -172,7 +172,6 @@ Client certs?
 
 ## Useful resources and books
 
-- Security for Web Developers http://my.safaribooksonline.com/9781491928684
 - [OWASP cheat sheets](https://www.owasp.org/images/9/9a/OWASP_Cheatsheets_Book.pdf)
 - [OWASP secure coding practices](https://www.owasp.org/images/0/08/OWASP_SCP_Quick_Reference_Guide_v2.pdf)
 - Being secure and agile https://youtu.be/txEWO4uyVnY?list=PLEx5khR4g7PIBIQHkNnOyRy2kclkq25Bh, https://speakerdeck.com/bruntonspall/being-secure-and-agile
@@ -180,4 +179,4 @@ Client certs?
 - [CESG password guidance](https://www.cesg.gov.uk/guidance/password-guidance-simplifying-your-approach)
 - [CESG 10 steps to cyber security](https://www.cesg.gov.uk/10-steps-cyber-security)
 - [CESG Protecting bulk and personal data](https://www.cesg.gov.uk/guidance/protecting-bulk-personal-data)
-- [CESG Security Design Principles for Digital Services](https://www.cesg.gov.uk/guidance/security-design-principles-digital-services)
+- [CESG Security Design Principles for Digital Services](https://www.cesg.gov.uk/guidance/security-design-principles-digital-services-0)
