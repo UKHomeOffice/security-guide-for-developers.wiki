@@ -185,6 +185,8 @@
 
 ## Useful resources and books
 
+- [Identity and Data Security for Web Developers](http://shop.oreilly.com/product/0636920044376.do)
+- [The Web Application Hacker's Handbook](http://eu.wiley.com/WileyCDA/WileyTitle/productCd-1118026470.html)
 - [HTTP protocol security considerations](https://www.w3.org/Protocols/rfc2616/rfc2616-sec15.html)
 - [OWASP cheat sheets](https://www.owasp.org/images/9/9a/OWASP_Cheatsheets_Book.pdf)
 - [OWASP secure coding practices](https://www.owasp.org/images/0/08/OWASP_SCP_Quick_Reference_Guide_v2.pdf)
