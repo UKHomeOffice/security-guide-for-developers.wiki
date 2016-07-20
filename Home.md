@@ -23,7 +23,7 @@
 - prefer [immutability](http://miles.no/blogg/why-care-about-functional-programming-part-1-immutability)
 - avoid nulls by using Option / Optional / Maybe
 - always initialise variables if possible
-- avoid [SQL injection](https://www.owasp.org/index.php/SQL_Injection_Prevention_Cheat_Sheet) by ensuring all database queries are parameterised (and / or use e.g. an ORM, Active Record)
+- avoid [SQL injection](https://www.owasp.org/index.php/SQL_Injection_Prevention_Cheat_Sheet) by ensuring all database queries are [parameterised](https://www.owasp.org/index.php/Query_Parameterization_Cheat_Sheet) (and / or use e.g. an ORM, Active Record)
 - consider using the [circuit breaker](http://martinfowler.com/bliki/CircuitBreaker.html) design pattern at integration points
 
 ## Testing
