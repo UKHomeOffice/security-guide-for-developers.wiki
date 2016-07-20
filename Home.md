@@ -36,12 +36,12 @@
 ## Running application
 
 - always use HTTPS (ensure you use [TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security) 1.2)
-- web applications must use a properly configured Web Application Firewall (WAF) e.g. [NAXSI](https://github.com/nbs-system/naxsi)
+- web applications must use a properly configured Web Application Firewall [(WAF)](https://www.owasp.org/index.php/Web_Application_Firewall) e.g. [NAXSI](https://github.com/nbs-system/naxsi)
 - remove unnecessary functionality and code
 - if exceptions occur, fail securely
-- monitor metrics e.g. Sysdig, Google Analytics
+- monitor metrics e.g. [Sysdig](http://www.sysdig.org/), Google Analytics
 - create audit for successful and unsuccessful login attempts, unsuccessful authorisation attempts, logouts etc.
-- disable unused HTTP methods
+- disable unused [HTTP methods](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html)
 - restrict the web server to running with the minimum set of privileges
 - isolate dev environments from production network, and allow access to dev only authorised users (dev environments can be a common attack vector)
 
