@@ -79,13 +79,13 @@
 - don’t allow bulk datasets to be downloaded or too much data made visible on a page
 - rate limit access to large datasets and record access attempts (also limit the number of transactions a user or device can perform in a given time period)
 - do not provide interfaces that allow arbitrary querying of data
-- favour use of database schemas, even for noSQL databases such as MongoDB
+- favour use of database schemas, even for noSQL databases by using e.g. [Mongoose](http://mongoosejs.com/docs/guide.html) for MongoDB
 - avoid caching data within services unless necessary
 - protect caches / temp files containing sensitive data from unauthorised usage and purge them ASAP
-- use synchronous cryptography (shared secret) e.g. AES to encrypt / decrypt your own data if its sensitive. Ensure the shared key is held securely and separately to the data
+- use synchronous cryptography (shared secret) e.g. [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) to encrypt / decrypt your own data if its sensitive. Ensure the shared key is held securely and separately to the data
 - ensure that any proxies etc that decrypt data are secure and monitored
 - disable autocomplete on forms for sensitive fields, including passwords
-- disable client-side caching for pages containing sensitive data by using appropriate [HTTP cache headers](https://www.keycdn.com/blog/http-cache-headers/) i.e. "Cache-Control: no-store" and "Pragma: no-cache"
+- disable client-side caching for pages containing sensitive data by using appropriate [HTTP cache headers](https://www.keycdn.com/blog/http-cache-headers/) i.e. "Cache-Control: no-store", "Expires: 0" and "Pragma: no-cache"
 - anonymise data sent to reporting tools, used as test data etc.
 - encrypt partially completed forms under a key held by the user
 - the application should connect to the data store with different credentials for each ‘trust distinction’ e.g. user, read-only, admin, guest
@@ -110,16 +110,16 @@
 - enforce the changing of temporary passwords when they are used
 - disable remember me and do not allow the client to store credentials
 - re-authenticate users before performing any critical operation or uploading files
-- more secure: use multi-factor authentication (MFA / 2FA) to obtain one-time passwords (OTP). Favour Google Authenticator, Authy etc. over SMS (which has weak encryption standards that allow for man-in-the-middle attacks)
-- require captcha after e.g. 2 login failures; thereafter lock the account
+- more secure: use multi-factor authentication (MFA / 2FA) to obtain one-time passwords (OTP). Favour [Google Authenticator](https://en.wikipedia.org/wiki/Google_Authenticator), [Authy](https://www.authy.com/developers/) etc. over SMS (which has weak encryption standards that allow for man-in-the-middle attacks)
+- consider introducing captcha after 2 login failures
+- lock the account after 3 login failures
 - enable all users to be force logged out (e.g. invalidating all session cookies)
 - be prepared to change the hashing mechanism; ensure you can do it in the fly when users need to log in
-- investigate browser fingerprinting for very sensitive access
 
 ## Session management
 
-- sessionIDs should be unique, non guessable and non-sequential and suitably long
-- favour httpOnly, secure, signed, encrypted session cookies for the storage of small, non-sensitive session data
+- session IDs should be unique, non guessable and non-sequential and suitably long
+- favour [httpOnly](https://www.owasp.org/index.php/HttpOnly), [secure](https://www.owasp.org/index.php/SecureFlag), signed, encrypted [session cookies](http://cookiecontroller.com/internet-cookies/session-cookies/) for the storage of small, non-sensitive session data
 - set the path and domain for cookies to a suitably restricted value
 - session inactivity timeout should be as short as possible
 - larger datasets or sensitive data should be stored on the server
@@ -141,6 +141,7 @@
 - implement transport encryption for the transmission of all sensitive information and supplement with encryption of the payload if necessary
 - TLS certificates should be valid and have the correct domain name, not be expired, and be installed with intermediate certificates when required
 - specify character encodings for all connections
+- do not allow the mix of TLS and non-TLS content
 - filter parameters containing sensitive info in the HTTP referer header when linking to external sites
 
 ## File uploads
