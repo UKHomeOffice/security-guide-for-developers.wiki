@@ -158,9 +158,9 @@
 
 ## Mitigations
 
-- protect against cross site scripting ([XSS])(https://www.owasp.org/index.php/Cross-site_Scripting_(XSS))
-- protect against cross site request forgery ([CSRF])(https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)) using client-side (XSS Auditor and X-XSS-Protection) and server-side techniques (escaping)
-- use [HTTP Strict Transport Security (HSTS)](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security_Cheat_Sheet) to automatically redirect HTTP requests to HTTPS for the target domain
+- protect against cross site scripting [(XSS)](https://www.owasp.org/index.php/Cross-site_Scripting_(XSS))
+- protect against cross site request forgery [(CSRF)](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)) using client-side (XSS Auditor and X-XSS-Protection) and server-side techniques (escaping)
+- use HTTP Strict Transport Security [(HSTS)](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security_Cheat_Sheet) to automatically redirect HTTP requests to HTTPS for the target domain
 - consider [HTTP public key pinning (HPKP)](https://www.owasp.org/index.php/Certificate_and_Public_Key_Pinning)
 - protect against [clickjacking](https://www.owasp.org/index.php/Clickjacking)
 
