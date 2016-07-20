@@ -85,7 +85,7 @@
 - use synchronous cryptography (shared secret) e.g. AES to encrypt / decrypt your own data if its sensitive. Ensure the shared key is held securely and separately to the data
 - ensure that any proxies etc that decrypt data are secure and monitored
 - disable autocomplete on forms for sensitive fields, including passwords
-- disable client-side caching for pages containing sensitive data by using "Cache-Control: no-store" and "Pragma: no-cache"
+- disable client-side caching for pages containing sensitive data by using appropriate [HTTP cache headers](https://www.keycdn.com/blog/http-cache-headers/) i.e. "Cache-Control: no-store" and "Pragma: no-cache"
 - anonymise data sent to reporting tools, used as test data etc.
 - encrypt partially completed forms under a key held by the user
 - the application should connect to the data store with different credentials for each ‘trust distinction’ e.g. user, read-only, admin, guest
