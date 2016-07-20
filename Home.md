@@ -1,24 +1,24 @@
 ## Development process
 
 - security should be part of the agile delivery process and be applied per story
-- enforce protected branches
-- enforce reviews via pull requests
-- require signed commits
+- enforce [protected branches](https://github.com/blog/2051-protected-branches-and-required-status-checks)
+- enforce reviews via [pull requests](https://help.github.com/articles/using-pull-requests/)
+- require [signed commits](https://help.github.com/articles/signing-commits-using-gpg/)
 - have a well defined code review process
 
 ## Application design
 
 - favour simple systems - these are easier to secure
-- clean code is easier to understand and reason with
+- [clean code](https://www.amazon.co.uk/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882) is easier to understand and reason with
 - consider using strongly typed languages e.g. Scala, Java, TypeScript
-- consider design by contract including precondition and postconditions and test against these
+- consider [design by contract](https://en.wikipedia.org/wiki/Design_by_contract) including precondition and postconditions and test against these
 - reduce the attack surface by removing unnecessary code / libraries  endpoints, remove demo enabling code, default passwords etc.
 - minimise integrations and use of 3rd party dependencies
 - favour modularity, [single responsibility](https://blog.8thlight.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html) and microservice architecture
 - favour using established libraries and frameworks over rolling own BUT import only trustworthy software and verify its integrity
 - never allow direct access to the OS from the application
-- avoid the use of shared variables / globals
-- prefer immutability
+- avoid the use of shared variables / [globals](http://programmers.stackexchange.com/questions/148108/why-is-global-state-so-evil)
+- prefer [immutability](http://miles.no/blogg/why-care-about-functional-programming-part-1-immutability)
 - avoid nulls (and other meaningless values such as empty string or NaN)
 - always initialise variables
 - circuit breaker design pattern
