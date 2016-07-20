@@ -29,6 +29,7 @@
 ## Testing
 
 - favour [Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development) to encourage good test coverage and application design
+- test in a like-live environment as early as possible
 - use CI and ensure good automated unit, integration, acceptance, smoke, performance, security tests
 - IT Health Check (ITHC, [Penetration Test, Pen Test](https://en.wikipedia.org/wiki/Penetration_test)) is always required for new services or significant changes
 - consider use of a version of chaos monkey e.g. [Simian Army](https://github.com/Netflix/SimianArmy) to test random instance failures
@@ -65,10 +66,10 @@
 ## Error handling and logging
 
 - log all validation, authentication and access failures, system exceptions.
-- use a cryptographic hash to validate log integrity
+- use a cryptographic hash e.g. [SHA-256](http://www.iwar.org.uk/comsec/resources/cipher/sha256-384-512.pdf) to validate log integrity
 - do not log sensitive information (e.g. account information or session identifiers)
-- ensure no debugging / stack traces are displayed to the end user
-- use generic error messages and custom error pages
+- ensure no debugging / stack traces are displayed to the end user in production
+- use generic error messages and custom error pages in production
 - restrict access to logs
 - ensure a mechanism exists to conduct log analysis
 
