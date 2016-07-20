@@ -169,6 +169,11 @@
 
 ## REST / API security
 
+- use session-based authentication either using a session token via a POST or an API key as via a POST body argument or as a cookie
+- whitelist allowable methods
+- interface specification should be auto-generated only after tests against the specification pass
+
+
 
 ## Tech specific libraries
 
