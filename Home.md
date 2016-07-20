@@ -47,12 +47,15 @@
 
 ## Validation
 
+- separate (1) integrity checks (no tampering of e.g. hidden fields or transaction ids), (2) validation (data within allowed bounds) and (3) business rule checks
 - server-side validation of all inputs, including headers, cookies, redirects
-- ensure option selects and radio contain only sent values
-- all validation failures should result in input rejection
+- prefer to [accept known good](https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet) input rather than [reject known bad](https://www.owasp.org/index.php/Data_Validation#Reject_known_bad) input
+- sanitise input if necessary (e.g. strip out whitespace or hyphens from phone numbers)
+- ensure option selects, checkbox and radio contain only allowable (given) values
 - validate data type / length / range / allowed chars
-- always re-validate previously entered form data in case it has been surreptitiously altered
-- test validation failures are as expected
+- always re-validate previously entered form data in case it has been surreptitiously altered; hidden fields should be validated too
+- all validation failures should result in input rejection with an appropriate message to the user
+- have automated tests to check a reasonable range of validation failures are as expected
 
 ## Cookies
 
@@ -97,6 +100,7 @@
 - all authentication controls should fail securely
 - authentication failure should give no information as to which part failed - all error responses should be generic and the same
 - separate authentication and authorisation from the resource that is being requested
+- ensure every page requires a role, even if it is "guest"
 - use a password strength meter when creating a new password
 - require passwords to be of a minimum length and complexity (understand password entropy which is a function of the symbol set used, uppercase / lowercase and length)
 - admin / account management functions should be particularly secure
@@ -158,10 +162,9 @@
 
 ## Mitigations
 
-- protect against cross site scripting [(XSS)](https://www.owasp.org/index.php/Cross-site_Scripting_(XSS))
+- protect against cross site scripting [(XSS)](https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet)
 - protect against cross site request forgery [(CSRF)](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)) using client-side (XSS Auditor and X-XSS-Protection) and server-side techniques (escaping)
 - use HTTP Strict Transport Security [(HSTS)](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security_Cheat_Sheet) to automatically redirect HTTP requests to HTTPS for the target domain
-- consider [HTTP public key pinning (HPKP)](https://www.owasp.org/index.php/Certificate_and_Public_Key_Pinning)
 - protect against [clickjacking](https://www.owasp.org/index.php/Clickjacking)
 
 ## Tech specific libraries
