@@ -21,7 +21,7 @@
 - never allow direct access to the OS from the application
 - avoid the use of shared variables / [globals](http://programmers.stackexchange.com/questions/148108/why-is-global-state-so-evil)
 - prefer [immutability](http://miles.no/blogg/why-care-about-functional-programming-part-1-immutability)
-- avoid nulls by using Option / Optional / Maybe
+- avoid nulls by using [Option](https://en.wikipedia.org/wiki/Option_type) e.g. [Scala Option](http://danielwestheide.com/blog/2012/12/19/the-neophytes-guide-to-scala-part-5-the-option-type.html) / [Java Optional](http://onelineatatime.io/optional-guava-and-java-8/)
 - always initialise variables if possible
 - avoid [SQL injection](https://www.owasp.org/index.php/SQL_Injection_Prevention_Cheat_Sheet) by ensuring all database queries are [parameterised](https://www.owasp.org/index.php/Query_Parameterization_Cheat_Sheet) (and / or use e.g. an ORM, Active Record)
 - consider using the [circuit breaker](http://martinfowler.com/bliki/CircuitBreaker.html) design pattern at integration points
