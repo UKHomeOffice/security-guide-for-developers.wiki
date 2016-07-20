@@ -48,7 +48,7 @@
 
 ## Validation
 
-- separate (1) integrity checks (no tampering of e.g. hidden fields or transaction ids), (2) validation (data within allowed bounds) and (3) business rule checks
+- perform integrity checks to ensure there has been no tampering of e.g. hidden fields or transaction ids. Can use [checksum](https://en.wikipedia.org/wiki/Checksum), [HMAC](https://en.wikipedia.org/wiki/Hash-based_message_authentication_code), encryption or digital signature depending on the risk
 - server-side validation of all inputs, including headers, cookies, redirects
 - prefer to [accept known good](https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet) input rather than [reject known bad](https://www.owasp.org/index.php/Data_Validation#Reject_known_bad) input
 - sanitise input if necessary (e.g. strip out whitespace or hyphens from phone numbers)
@@ -164,9 +164,9 @@
 ## Mitigations
 
 - protect against cross site scripting [(XSS)](https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet)
-- protect against cross site request forgery [(CSRF)](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)) using client-side (XSS Auditor and X-XSS-Protection) and server-side techniques (escaping)
+- protect against cross site request forgery [(CSRF)](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)) which target state-changing requests
 - use HTTP Strict Transport Security [(HSTS)](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security_Cheat_Sheet) to automatically redirect HTTP requests to HTTPS for the target domain
-- protect against [clickjacking](https://www.owasp.org/index.php/Clickjacking)
+- protect against [clickjacking](https://www.owasp.org/index.php/Clickjacking_Defense_Cheat_Sheet) by using the "X-Frame-Options:Deny" HTTP Header
 
 ## Tech specific libraries
 
