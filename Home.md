@@ -156,7 +156,7 @@
 - specify character encodings for all connections
 - do not allow the mix of TLS and non-TLS content
 - filter parameters containing sensitive info in the HTTP referer header when linking to external sites
-- consider 2-way TLS [client certs](https://www.owasp.org/index.php/Transport_Layer_Protection_Cheat_Sheet#Client-Side_Certificates)
+
 
 
 ## File uploads
@@ -170,6 +170,7 @@
 ## REST / API security
 
 - use session-based authentication either using a session token via a POST or an API key as via a POST body argument or as a cookie
+- prefer 2-way TLS [client certs](https://www.owasp.org/index.php/Transport_Layer_Protection_Cheat_Sheet#Client-Side_Certificates) if your application is integrating via a web service
 - whitelist allowable methods
 - interface specification should be auto-generated only after tests against the specification pass
 
