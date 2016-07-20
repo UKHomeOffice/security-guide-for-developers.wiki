@@ -143,6 +143,8 @@
 - specify character encodings for all connections
 - do not allow the mix of TLS and non-TLS content
 - filter parameters containing sensitive info in the HTTP referer header when linking to external sites
+- consider 2-way TLS [client certs](https://www.owasp.org/index.php/Transport_Layer_Protection_Cheat_Sheet#Client-Side_Certificates)
+
 
 ## File uploads
 
@@ -156,25 +158,23 @@
 
 ## Mitigations
 
-- Content Security Policy (CSP); protect against XSS, CSRF using client-side (XSS Auditor and X-XSS-Protection) and server-side techniques (escaping)
-- HTTP Strict Transport Security (HSTS)
-- HTTP public key pinning (HPKP)
-- Don’t allow frames
-
-Client certs?
+- protect against cross site scripting ([XSS])(https://www.owasp.org/index.php/Cross-site_Scripting_(XSS))
+- protect against cross site request forgery ([CSRF])(https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)) using client-side (XSS Auditor and X-XSS-Protection) and server-side techniques (escaping)
+- use [HTTP Strict Transport Security (HSTS)](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security_Cheat_Sheet) to automatically redirect HTTP requests to HTTPS for the target domain
+- consider [HTTP public key pinning (HPKP)](https://www.owasp.org/index.php/Certificate_and_Public_Key_Pinning)
+- protect against [clickjacking](https://www.owasp.org/index.php/Clickjacking)
 
 ## Tech specific libraries
 
 - Node
-    - Lusca
-    - helmet
-    - node security project (nsp)
+    - [Lusca](https://github.com/krakenjs/lusca)
+    - [helmet](https://github.com/helmetjs/helmet)
+    - [node security project](https://nodesecurity.io/) [nsp on GitHub](https://github.com/nodesecurity/nsp)
 
 ## Useful resources and books
 
 - [OWASP cheat sheets](https://www.owasp.org/images/9/9a/OWASP_Cheatsheets_Book.pdf)
 - [OWASP secure coding practices](https://www.owasp.org/images/0/08/OWASP_SCP_Quick_Reference_Guide_v2.pdf)
-- Being secure and agile https://youtu.be/txEWO4uyVnY?list=PLEx5khR4g7PIBIQHkNnOyRy2kclkq25Bh, https://speakerdeck.com/bruntonspall/being-secure-and-agile
 - [CESG Enterprise security decisions](https://www.cesg.gov.uk/guidance/security-considerations-common-enterprise-it-decisions)
 - [CESG password guidance](https://www.cesg.gov.uk/guidance/password-guidance-simplifying-your-approach)
 - [CESG 10 steps to cyber security](https://www.cesg.gov.uk/10-steps-cyber-security)
