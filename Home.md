@@ -75,25 +75,26 @@
 
 ## Data protection
 
-- understand the data that will be used (try to minimise it), its retention and removal policy. Be aware of the Data Protection Act.
-- understand who will be accessing the service / data, using what devices via what networks / 3rd party services
-- link up the the data assurance team
-- do not store passwords, connection strings etc. in plain text
+- understand the data that will be used, its retention and removal policy
+- understand who will be accessing the service / data, with what devices via what networks / 3rd party services
+- attempt to minimise the amount of data that needs to be used
 - restrict users to only being able to view the data they need
+- do not provide interfaces that allow arbitrary querying of data
 - don’t allow bulk datasets to be downloaded or too much data made visible on a page
 - rate limit access to large datasets and record access attempts (also limit the number of transactions a user or device can perform in a given time period)
-- do not provide interfaces that allow arbitrary querying of data
 - favour use of database schemas, even for noSQL databases by using e.g. [Mongoose](http://mongoosejs.com/docs/guide.html) for MongoDB
 - avoid caching data within services unless necessary
 - protect caches / temp files containing sensitive data from unauthorised usage and purge them ASAP
 - use synchronous cryptography (shared secret) e.g. [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) to encrypt / decrypt your own data if its sensitive. Ensure the shared key is held securely and separately to the data
+- encode fields that have especially sentive values
 - ensure that any proxies etc that decrypt data are secure and monitored
 - disable autocomplete on forms for sensitive fields, including passwords
 - disable client-side caching for pages containing sensitive data by using appropriate [HTTP cache headers](https://www.keycdn.com/blog/http-cache-headers/) i.e. "Cache-Control: no-store", "Expires: 0" and "Pragma: no-cache"
-- anonymise data sent to reporting tools, used as test data etc.
+- anonymise data sent to reporting tools or being used as test data
 - encrypt partially completed forms under a key held by the user
-- the application should connect to the data store with different credentials for each ‘trust distinction’ e.g. user, read-only, admin, guest
+- applications should connect to databases with different credentials for each ‘trust distinction’ e.g. user, read-only, admin, guest
 - transform ‘complex’ file formats (e.g. spreadsheets) into simpler formats that cannot have malicious code
+- do not store passwords, connection strings etc. in plain text
 
 ## Authentication / authorisation
 
