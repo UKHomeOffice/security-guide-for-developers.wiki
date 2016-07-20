@@ -178,6 +178,7 @@
 
 ## Useful resources and books
 
+- [HTTP protocol security considerations](https://www.w3.org/Protocols/rfc2616/rfc2616-sec15.html)
 - [OWASP cheat sheets](https://www.owasp.org/images/9/9a/OWASP_Cheatsheets_Book.pdf)
 - [OWASP secure coding practices](https://www.owasp.org/images/0/08/OWASP_SCP_Quick_Reference_Guide_v2.pdf)
 - [CESG Enterprise security decisions](https://www.cesg.gov.uk/guidance/security-considerations-common-enterprise-it-decisions)
