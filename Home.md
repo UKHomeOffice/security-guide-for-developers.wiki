@@ -21,7 +21,7 @@
 - never allow direct access to the OS from the application
 - avoid the use of shared variables / [globals](http://programmers.stackexchange.com/questions/148108/why-is-global-state-so-evil)
 - prefer [immutability](http://miles.no/blogg/why-care-about-functional-programming-part-1-immutability)
-- avoid nulls by using [Option](https://en.wikipedia.org/wiki/Option_type) e.g. [Scala Option](http://danielwestheide.com/blog/2012/12/19/the-neophytes-guide-to-scala-part-5-the-option-type.html) / [Java Optional](http://onelineatatime.io/optional-guava-and-java-8/)
+- avoid nulls by using [Option](https://en.wikipedia.org/wiki/Option_type) e.g. [Scala Option](http://danielwestheide.com/blog/2012/12/19/the-neophytes-guide-to-scala-part-5-the-option-type.html) and [Java Optional](http://onelineatatime.io/optional-guava-and-java-8/)
 - always initialise variables if possible
 - avoid [SQL injection](https://www.owasp.org/index.php/SQL_Injection_Prevention_Cheat_Sheet) by ensuring all database queries are [parameterised](https://www.owasp.org/index.php/Query_Parameterization_Cheat_Sheet) (and / or use e.g. an ORM, Active Record)
 - consider using the [circuit breaker](http://martinfowler.com/bliki/CircuitBreaker.html) design pattern at integration points
@@ -30,7 +30,7 @@
 
 - favour [Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development) to encourage good test coverage and application design
 - use CI and ensure good automated unit, integration, acceptance, smoke, performance, security tests
-- IT Health Check (ITHC, Penetration Test, Pen Test) is always required for new services or significant changes
+- IT Health Check (ITHC, [Penetration Test, Pen Test](https://en.wikipedia.org/wiki/Penetration_test)) is always required for new services or significant changes
 - consider use of a version of chaos monkey e.g. [Simian Army](https://github.com/Netflix/SimianArmy) to test random instance failures
 
 ## Running application
