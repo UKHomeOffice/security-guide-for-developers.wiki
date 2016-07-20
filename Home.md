@@ -5,6 +5,8 @@
 - enforce reviews via [pull requests](https://help.github.com/articles/using-pull-requests/)
 - require [signed commits](https://help.github.com/articles/signing-commits-using-gpg/)
 - have a well defined, understood and enforced code review process
+- ensure you have fast, repeatable deploys
+- monitor for security advisories and patches
 
 ## Application design
 
@@ -14,8 +16,8 @@
 - consider [design by contract](https://en.wikipedia.org/wiki/Design_by_contract) including precondition and postconditions and test against these
 - reduce the attack surface by removing unnecessary code / libraries  endpoints, remove demo enabling code, default passwords etc.
 - minimise integrations and use of 3rd party dependencies
-- favour modularity, [single responsibility](https://blog.8thlight.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html) and microservice architecture
-- favour using established libraries and frameworks over rolling own BUT import only trustworthy software and verify its integrity
+- favour small components with a clear, [single responsibility](https://blog.8thlight.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html) and consider using a microservice architecture
+- favour using established libraries and frameworks over rolling your own. However, import only trustworthy software and always verify its integrity
 - never allow direct access to the OS from the application
 - avoid the use of shared variables / [globals](http://programmers.stackexchange.com/questions/148108/why-is-global-state-so-evil)
 - prefer [immutability](http://miles.no/blogg/why-care-about-functional-programming-part-1-immutability)
@@ -28,17 +30,15 @@
 - favour [Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development) to encourage good test coverage and application design
 - use CI and ensure good automated unit, integration, acceptance, smoke, performance, security tests
 - IT Health Check (ITHC, Penetration Test, Pen Test) is always required for new services or significant changes
-- ensure you have fast, repeatable deploys
 - consider use of a version of chaos monkey to test random instance failures
-- monitor for security advisories and patches
 
 ## Running application
 
 - always use HTTPS (ensure you use [TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security) 1.2)
-- web applications must use a properly configured WAF e.g. NAXSI
+- web applications must use a properly configured Web Application Firewall (WAF) e.g. [NAXSI](https://github.com/nbs-system/naxsi)
 - remove unnecessary functionality and code
 - if exceptions occur, fail securely
-- monitor metrics e.g. Google Analytics
+- monitor metrics e.g. Sysdig, Google Analytics
 - create audit for successful and unsuccessful login attempts, unsuccessful authorisation attempts, logouts etc.
 - disable unused HTTP methods
 - restrict the web server to running with the minimum set of privileges
