@@ -4,11 +4,11 @@
 - enforce [protected branches](https://github.com/blog/2051-protected-branches-and-required-status-checks)
 - enforce reviews via [pull requests](https://help.github.com/articles/using-pull-requests/)
 - require [signed commits](https://help.github.com/articles/signing-commits-using-gpg/)
-- have a well defined code review process
+- have a well defined, understood and enforced code review process
 
 ## Application design
 
-- favour simple systems - these are easier to secure
+- favour simple systems; they are easier to secure
 - [clean code](https://www.amazon.co.uk/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882) is easier to understand and reason with
 - consider using strongly typed languages e.g. Scala, Java, TypeScript
 - consider [design by contract](https://en.wikipedia.org/wiki/Design_by_contract) including precondition and postconditions and test against these
@@ -21,20 +21,20 @@
 - prefer [immutability](http://miles.no/blogg/why-care-about-functional-programming-part-1-immutability)
 - avoid nulls (and other meaningless values such as empty string or NaN)
 - always initialise variables
-- circuit breaker design pattern
+- consider using the [circuit breaker](http://martinfowler.com/bliki/CircuitBreaker.html) design pattern at integration points
 
 ## Testing
 
-- favour TDD to ensure good test coverage and design
+- favour [Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development) to encourage good test coverage and application design
 - use CI and ensure good automated unit, integration, acceptance, smoke, performance, security tests
-- pen test always required for new services or significant changes, but there should be few if any surprises
+- IT Health Check (ITHC, Penetration Test, Pen Test) is always required for new services or significant changes
 - ensure you have fast, repeatable deploys
-- use a version of chaos monkey to test random instance failures
+- consider use of a version of chaos monkey to test random instance failures
 - monitor for security advisories and patches
 
 ## Running application
 
-- always use HTTPS
+- always use HTTPS (ensure you use [TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security) 1.2)
 - web applications must use a properly configured WAF e.g. NAXSI
 - remove unnecessary functionality and code
 - if exceptions occur, fail securely
