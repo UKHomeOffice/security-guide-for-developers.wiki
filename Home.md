@@ -1,6 +1,14 @@
+## General principles
+
+- engage early with the Tech Assurance team
+- ensure the service goes through a Technical Design Workshop at various milestones from the start of alpha
+- each service should feed into a TDA
+- security should be part of the agile delivery process and be applied per story
+- continuous security testing should be considered from the start
+- obtain early understanding of your system inputs, outputs and data usage and storage requirements
+
 ## Development process
 
-- security should be part of the agile delivery process and be applied per story
 - enforce [protected branches](https://github.com/blog/2051-protected-branches-and-required-status-checks)
 - enforce reviews via [pull requests](https://help.github.com/articles/using-pull-requests/)
 - require [signed commits](https://help.github.com/articles/signing-commits-using-gpg/)
