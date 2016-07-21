@@ -47,7 +47,7 @@
 - monitor metrics e.g. [Sysdig](http://www.sysdig.org/), Google Analytics
 - create audit for successful and unsuccessful login attempts, unsuccessful authorisation attempts, logouts etc.
 - disable unused [HTTP methods](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html)
-- restrict the web server to running with the minimum set of privileges
+- restrict all applications and services to running with the minimum set of privileges
 - isolate dev environments from production network, and allow access to dev only authorised users (dev environments can be a common attack vector)
 
 ## Validation
