@@ -70,13 +70,11 @@
 
 ## Error handling and logging
 
-- log all validation, authentication and access failures, system exceptions.
-- use a cryptographic hash e.g. [SHA-256](http://www.iwar.org.uk/comsec/resources/cipher/sha256-384-512.pdf) to validate log integrity
 - do not log sensitive information (e.g. account information or session identifiers)
 - ensure no debugging / stack traces are displayed to the end user in production
 - use generic error messages and custom error pages in production
-- restrict access to logs
 - ensure a mechanism exists to conduct log analysis
+- restrict access to logs
 
 ## Data protection
 
