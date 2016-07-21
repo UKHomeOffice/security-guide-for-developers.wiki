@@ -113,13 +113,14 @@
 
 ## Authentication / authorisation
 
+- if authentication is required, authenticate and authorise on every request
 - use centralised authentication controls, favour SSO
 - all authentication controls should fail securely
 - authentication failure should give no information as to which part failed - all error responses should be generic and the same
 - separate authentication and authorisation from the resource that is being requested
 - ensure every page requires a role, even if it is "guest"
 - use a password strength meter when creating a new password
-- require passwords to be of a minimum length and complexity (understand password entropy which is a function of the symbol set used, uppercase / lowercase and length)
+- require passwords to be of a minimum length and complexity (understand [password entropy](https://www.explainxkcd.com/wiki/index.php/936:_Password_Strength) which is a function of the symbol set used, uppercase / lowercase and length)
 - admin / account management functions should be particularly secure
 - any credential store should only use cryptographically strong one-way salted hashes that don’t allow brute-force attacks. (use bcrypt, scrypt or PBKDF2)
 - salt length should be at least 128 bits and can be stored in db (prevents rainbow attacks)
@@ -133,7 +134,7 @@
 - re-authenticate users before performing any critical operation or uploading files
 - more secure: use multi-factor authentication (MFA / 2FA) to obtain one-time passwords (OTP). Favour [Google Authenticator](https://en.wikipedia.org/wiki/Google_Authenticator), [Authy](https://www.authy.com/developers/) etc. over SMS (which has weak encryption standards that allow for man-in-the-middle attacks)
 - consider introducing captcha after 2 login failures
-- lock the account after 3 login failures
+- lock the account after 5 login failures for at least 30 mins
 - enable all users to be force logged out (e.g. invalidating all session cookies)
 - be prepared to change the hashing mechanism; ensure you can do it in the fly when users need to log in
 
