@@ -64,7 +64,8 @@
 
 ## Cookies
 
-- use [secure](https://www.owasp.org/index.php/SecureFlag), signed, [httpOnly](https://www.owasp.org/index.php/HttpOnly), encrypted cookies when possible (and mandatory if it contains account information)
+- use [secure](https://www.owasp.org/index.php/SecureFlag), signed, [httpOnly](https://www.owasp.org/index.php/HttpOnly) cookies when possible (and mandatory if it contains account information)
+- encrypt any sensitive data with e.g. [cookie-encyption (node)](https://www.npmjs.com/package/cookie-encryption)
 - avoid putting sensitive information in 3rd party cookies
 
 ## Error handling and logging
