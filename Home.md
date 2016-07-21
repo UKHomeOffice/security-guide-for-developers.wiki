@@ -136,15 +136,17 @@
 ## Session management
 
 - session IDs should be unique, non guessable and non-sequential and suitably long
-- favour [httpOnly](https://www.owasp.org/index.php/HttpOnly), [secure](https://www.owasp.org/index.php/SecureFlag), signed, encrypted [session cookies](http://cookiecontroller.com/internet-cookies/session-cookies/) for the storage of small, non-sensitive session data
+- use [httpOnly](https://www.owasp.org/index.php/HttpOnly), [secure](https://www.owasp.org/index.php/SecureFlag), [session cookies](http://cookiecontroller.com/internet-cookies/session-cookies/) to store session ids client-side
+- use httpOnly, secure, signed, encrypted session cookies if you want to store session data client-side
 - set the path and domain for cookies to a suitably restricted value
 - session inactivity timeout should be as short as possible
+- expire session ids after a defined period (to reduce impact of session hijacking)
+- session invalidation (due to e.g. timeout, expiration or unauthorised reuse) should delete the session id on the server and client (include a Set-Cookie directive in the response with an expiration time in the past)
 - larger datasets or sensitive data should be stored on the server
 - clear out expired server-side session data frequently
 - logout should always be available and terminate the session immediately
 - do not allow concurrent logins for the same user id
 - session identifiers should only be in the HTTP cookie header (not in a GET request or anywhere else)
-- generate a new session identifier periodically (to reduce impact of session hijacking)
 - for sensitive data require per request rather than per session tokens
 
 ## Integration
