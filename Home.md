@@ -111,7 +111,7 @@
 - require passwords to be of a minimum length and complexity (understand [password entropy](https://www.explainxkcd.com/wiki/index.php/936:_Password_Strength) which is a function of the symbol set used, uppercase / lowercase and length)
 - admin / account management functions should be particularly secure
 - any credential store should only use cryptographically strong one-way salted hashes that don’t allow brute-force attacks. (use bcrypt, scrypt or PBKDF2)
-- salt length should be at least 128 bits and can be stored in db (prevents rainbow attacks)
+- salt length should be at least 128 bits and can be stored in db (prevents [rainbow attacks](http://security.stackexchange.com/questions/379/what-are-rainbow-tables-and-how-are-they-used))
 - can also have ‘pepper’ - like a private key, not stored in the db, generated from a variety of values
 - password reset links should be time-limited
 - prevent a user reusing a password
