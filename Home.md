@@ -52,7 +52,7 @@
 
 ## Validation
 
-- perform integrity checks to ensure there has been no tampering of e.g. hidden fields or transaction ids. Can use [checksum](https://en.wikipedia.org/wiki/Checksum), [HMAC](https://en.wikipedia.org/wiki/Hash-based_message_authentication_code), encryption or digital signature depending on the risk
+- perform integrity checks to ensure there has been no tampering of e.g. hidden fields or transaction ids. Can use [checksum](https://en.wikipedia.org/wiki/Checksum), [HMAC](https://tools.ietf.org/html/rfc2104), encryption or digital signature depending on the risk
 - server-side validation of all inputs, including headers, cookies, redirects
 - prefer to [accept known good](https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet) input rather than [reject known bad](https://www.owasp.org/index.php/Data_Validation#Reject_known_bad) input
 - sanitise input if necessary (e.g. strip out whitespace or hyphens from phone numbers)
