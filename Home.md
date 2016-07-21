@@ -68,6 +68,13 @@
 - encrypt any sensitive data with e.g. [cookie-encyption (node)](https://www.npmjs.com/package/cookie-encryption)
 - avoid putting sensitive information in 3rd party cookies
 
+
+## HTML5
+- do not store sensitive information or session ids in local storage (it is always accessible via javascript)
+- validate URLs passed to XMLHttpRequest.open (browsers allow these to be cross-domain)
+- only use WebSockets over TLS (wss://) and be aware that communication can be spoofed / hijacked through XSS
+- use  X-Frame-Options: DENY to prevent clickjacking, X-XSS-Protection: 1; mode=block to protect against reflected XSS and Strict-Transport-Security: max-age=8640000; includeSubDomains to protected against SSL strip attacks
+
 ## Error handling and logging
 
 - do not log sensitive information (e.g. account information or session identifiers)
