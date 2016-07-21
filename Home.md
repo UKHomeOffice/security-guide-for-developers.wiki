@@ -15,15 +15,13 @@
 - consider using strongly typed languages e.g. Scala, Java, TypeScript
 - consider [design by contract](https://en.wikipedia.org/wiki/Design_by_contract). [Preconditions](https://en.wikipedia.org/wiki/Precondition) set input constraints, [postconditions](https://en.wikipedia.org/wiki/Postcondition) what must be true; test against these
 - reduce the attack surface by removing unnecessary code / libraries  endpoints, remove demo enabling code, default passwords etc.
-- minimise integrations and protect your application from vulnerabilities in 3rd party services
-- favour small components with a clear, [single responsibility](https://blog.8thlight.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html) and consider using a microservice architecture
+- minimise integrations and isolate your application from weaknesses in 3rd party services
+- favour small components with a clear, [single responsibility](https://blog.8thlight.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html)
 - favour using established libraries and frameworks over rolling your own. However, import only trustworthy software and always verify its integrity
-- never allow direct access to the OS from the application
 - avoid the use of shared variables / [globals](http://programmers.stackexchange.com/questions/148108/why-is-global-state-so-evil)
 - prefer [immutability](http://miles.no/blogg/why-care-about-functional-programming-part-1-immutability)
 - avoid nulls by using [Option](https://en.wikipedia.org/wiki/Option_type) e.g. [Scala Option](http://danielwestheide.com/blog/2012/12/19/the-neophytes-guide-to-scala-part-5-the-option-type.html) and [Java Optional](http://onelineatatime.io/optional-guava-and-java-8/)
 - always initialise variables if possible
-- consider using the [circuit breaker](http://martinfowler.com/bliki/CircuitBreaker.html) design pattern at integration points
 
 ## General protection apps must have
 
@@ -149,6 +147,7 @@
 - ensure there is a clear, tightly defined schema using e.g. [JSON Schema](http://json-schema.org/) for each integration point and ensure all input is validated against this schema
 - automated tests should verify that messages conform to the expect schema for each integration point
 - rate limit inputs and check payload size
+-- consider using the [circuit breaker](http://martinfowler.com/bliki/CircuitBreaker.html) design pattern at integration points
 
 ## Communication security
 
