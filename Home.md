@@ -1,10 +1,11 @@
 ## Development process
 
+- security should be part of the agile delivery process and be applied per story
 - enforce [protected branches](https://github.com/blog/2051-protected-branches-and-required-status-checks)
 - enforce reviews via [pull requests](https://help.github.com/articles/using-pull-requests/)
 - require [signed commits](https://help.github.com/articles/signing-commits-using-gpg/)
 - have a well defined, understood and enforced code review process
-- ensure you have fast, repeatable deploys
+- ensure you have fast, repeatable deploys with automated testing
 - monitor for security advisories and patches
 
 ## Application design
