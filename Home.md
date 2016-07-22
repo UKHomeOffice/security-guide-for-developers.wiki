@@ -34,6 +34,7 @@
 - if you do use LocalStorage, use the object sessionStorage instead of localStorage if storage beyond closing of the browser tab is not required
 - validate URLs passed to XMLHttpRequest.open (browsers allow these to be cross-domain)
 - only use WebSockets over TLS (wss://) and be aware that communication can be spoofed / hijacked through XSS
+- use [different subdomains](https://www.gov.uk/service-manual/operations/operating-servicegovuk-subdomains.html) for public facing web pages, static assets and administration
 
 ## Cookies
 
