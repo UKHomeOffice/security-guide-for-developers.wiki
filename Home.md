@@ -30,7 +30,8 @@
 - use HTTP Strict Transport Security [(HSTS)](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security_Cheat_Sheet) with e.g. a "Strict-Transport-Security: max-age=8640000; includeSubDomains" HTTP Header to protected against SSL strip attacks
 - protect against [clickjacking](https://www.owasp.org/index.php/Clickjacking_Defense_Cheat_Sheet) by using the "X-Frame-Options: DENY" HTTP Header
 - do not eval any non-verified String (e.g. don't eval a String expected to contain JSON - use JSON.parse instead)
-- do not store sensitive information or session ids in local storage (it is always accessible via javascript)
+- do not store sensitive information or session ids in [LocalStorage](https://www.sitepoint.com/html5-local-storage-revisited/) (it is always accessible via javascript)
+- if you do use LocalStorage, use the object sessionStorage instead of localStorage if storage beyond closing of the browser tab is not required
 - validate URLs passed to XMLHttpRequest.open (browsers allow these to be cross-domain)
 - only use WebSockets over TLS (wss://) and be aware that communication can be spoofed / hijacked through XSS
 
