@@ -22,13 +22,23 @@
 - prefer [immutability](http://miles.no/blogg/why-care-about-functional-programming-part-1-immutability)
 - avoid nulls by using [Option](https://en.wikipedia.org/wiki/Option_type) e.g. [Scala Option](http://danielwestheide.com/blog/2012/12/19/the-neophytes-guide-to-scala-part-5-the-option-type.html) and [Java Optional](http://onelineatatime.io/optional-guava-and-java-8/)
 
-## General protection apps must have
+## General protection
 
 - avoid [SQL injection](https://www.owasp.org/index.php/SQL_Injection_Prevention_Cheat_Sheet) / javascript injection by ensuring all queries are [parameterised](https://www.owasp.org/index.php/Query_Parameterization_Cheat_Sheet) (and / or use e.g. an [ORM](https://en.wikipedia.org/wiki/Object-relational_mapping), [Active Record](http://www.martinfowler.com/eaaCatalog/activeRecord.html))
 - protect against cross site scripting [(XSS)] (https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet) by escaping / sanitising untrusted data using a standard security encoding library
 - protect against cross site request forgery [(CSRF)](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)) which target state-changing requests. Check standard headers to verify the request is same origin AND check a CSRF token
-- use HTTP Strict Transport Security [(HSTS)](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security_Cheat_Sheet) to automatically redirect HTTP requests to HTTPS for the target domain
-- protect against [clickjacking](https://www.owasp.org/index.php/Clickjacking_Defense_Cheat_Sheet) by using the "X-Frame-Options:Deny" HTTP Header
+- use HTTP Strict Transport Security [(HSTS)](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security_Cheat_Sheet) with e.g. a "Strict-Transport-Security: max-age=8640000; includeSubDomains" HTTP Header to protected against SSL strip attacks
+- protect against [clickjacking](https://www.owasp.org/index.php/Clickjacking_Defense_Cheat_Sheet) by using the "X-Frame-Options: DENY" HTTP Header
+- do not eval any non-verified String (e.g. don't eval a String expected to contain JSON - use JSON.parse instead)
+- do not store sensitive information or session ids in local storage (it is always accessible via javascript)
+- validate URLs passed to XMLHttpRequest.open (browsers allow these to be cross-domain)
+- only use WebSockets over TLS (wss://) and be aware that communication can be spoofed / hijacked through XSS
+
+## Cookies
+
+- use [secure](https://www.owasp.org/index.php/SecureFlag), signed, [httpOnly](https://www.owasp.org/index.php/HttpOnly) cookies when possible (and mandatory if it contains account information)
+- encrypt any sensitive data with e.g. [cookie-encyption (node)](https://www.npmjs.com/package/cookie-encryption)
+- avoid putting sensitive information in 3rd party cookies
 
 ## Testing
 
@@ -62,18 +72,6 @@
 - all validation failures should result in input rejection with an appropriate message to the user
 - have automated tests to check a reasonable range of validation failures are as expected
 
-## Cookies
-
-- use [secure](https://www.owasp.org/index.php/SecureFlag), signed, [httpOnly](https://www.owasp.org/index.php/HttpOnly) cookies when possible (and mandatory if it contains account information)
-- encrypt any sensitive data with e.g. [cookie-encyption (node)](https://www.npmjs.com/package/cookie-encryption)
-- avoid putting sensitive information in 3rd party cookies
-
-
-## HTML5
-- do not store sensitive information or session ids in local storage (it is always accessible via javascript)
-- validate URLs passed to XMLHttpRequest.open (browsers allow these to be cross-domain)
-- only use WebSockets over TLS (wss://) and be aware that communication can be spoofed / hijacked through XSS
-- use  X-Frame-Options: DENY to prevent clickjacking, X-XSS-Protection: 1; mode=block to protect against reflected XSS and Strict-Transport-Security: max-age=8640000; includeSubDomains to protected against SSL strip attacks
 
 ## Error handling and logging
 
