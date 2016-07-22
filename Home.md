@@ -15,7 +15,7 @@
 - consider using strongly typed languages e.g. Scala, Java, TypeScript
 - consider [design by contract](https://en.wikipedia.org/wiki/Design_by_contract). [Preconditions](https://en.wikipedia.org/wiki/Precondition) set input constraints, [postconditions](https://en.wikipedia.org/wiki/Postcondition) what must be true; test against these
 - reduce the attack surface by removing unnecessary code / libraries  endpoints, remove demo enabling code, default passwords etc.
-- minimise integrations and isolate your application from weaknesses in 3rd party services
+- minimise integrations, understand and protect against compromised 3rd parties (e.g. a script sourced from an untrusted 3rd party could be malicious) 
 - favour small components with a clear, [single responsibility](https://blog.8thlight.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html)
 - favour using established libraries and frameworks over rolling your own. However, import only trustworthy software and always verify its integrity
 - avoid the use of shared variables / [globals](http://programmers.stackexchange.com/questions/148108/why-is-global-state-so-evil)
