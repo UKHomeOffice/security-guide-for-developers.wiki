@@ -49,6 +49,7 @@
 
 - favour [Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development) to encourage good test coverage and application design
 - test in a like-live environment as early as possible
+- any testing against live data in non prod environments (even if scrubbed / anonymised) needs appropriate signoff
 - use Continuous Integration (CI) and ensure good automated unit, integration, acceptance, smoke, performance, security tests
 - IT Health Check (ITHC, [Penetration Test, Pen Test](https://en.wikipedia.org/wiki/Penetration_test)) is always required for new services or significant changes
 - consider use of a version of chaos monkey e.g. [Simian Army](https://github.com/Netflix/SimianArmy) to test random instance failures
