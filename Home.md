@@ -123,6 +123,7 @@
 - any credential store should only use cryptographically strong one-way salted hashes that don’t allow brute-force attacks. (use bcrypt, scrypt or PBKDF2)
 - salt length should be at least 128 bits and can be stored in db (prevents [rainbow attacks](http://security.stackexchange.com/questions/379/what-are-rainbow-tables-and-how-are-they-used))
 - can also have ‘pepper’ - like a private key, not stored in the db, generated from a variety of values
+- ensure default passwords have to be reset by the user
 - password reset links should be time-limited and one-time use only
 - prevent a user reusing a password
 - notify users when a password reset occurs
@@ -195,6 +196,7 @@
 
 ## Useful resources and books
 
+- [OWASP Top 10 Project](https://www.owasp.org/index.php/Category:OWASP_Top_Ten_Project)
 - [Identity and Data Security for Web Developers](http://shop.oreilly.com/product/0636920044376.do)
 - [The Web Application Hacker's Handbook](http://eu.wiley.com/WileyCDA/WileyTitle/productCd-1118026470.html)
 - [HTTP protocol security considerations](https://www.w3.org/Protocols/rfc2616/rfc2616-sec15.html)
