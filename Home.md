@@ -212,4 +212,4 @@
 - [CESG 10 steps to cyber security](https://www.cesg.gov.uk/10-steps-cyber-security)
 - [CESG Protecting bulk and personal data](https://www.cesg.gov.uk/guidance/protecting-bulk-personal-data)
 - [CESG Security Design Principles for Digital Services](https://www.cesg.gov.uk/guidance/security-design-principles-digital-services-0)
-- [CESG TLS guidance for external services[(https://www.cesg.gov.uk/guidance/transport-layer-security-tls-external-facing-services)
+- [CESG TLS guidance for external services](https://www.cesg.gov.uk/guidance/transport-layer-security-tls-external-facing-services)
