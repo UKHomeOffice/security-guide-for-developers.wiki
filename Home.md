@@ -16,7 +16,7 @@
 ## Application design
 
 - favour simple systems; they are easier to secure
-- [clean code](https://www.amazon.co.uk/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882) is easier to understand and reason with
+- adhere to the principles of [clean code](https://www.amazon.co.uk/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882) - this makes applications easier to understand
 - consider [design by contract](https://en.wikipedia.org/wiki/Design_by_contract). [Preconditions](https://en.wikipedia.org/wiki/Precondition) set input constraints, [postconditions](https://en.wikipedia.org/wiki/Postcondition) what must be true; test against these
 - reduce the attack surface by removing unnecessary code / libraries  endpoints, remove demo enabling code, default passwords etc.
 - minimise integrations, understand and protect against compromised 3rd parties (e.g. a script sourced from an untrusted 3rd party could be malicious) 
