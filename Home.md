@@ -55,7 +55,7 @@
 - test in an environment configured like live (infrastructure, replication, TLS etc.) with similar data profiles (but not with live data) as early as possible
 - any testing against live data in non prod environments (even if scrubbed / anonymised) needs appropriate signoff
 - use Continuous Integration (CI) and ensure good automated unit, integration, acceptance, smoke, performance, security tests
-- IT Health Check (ITHC, [Penetration Test, Pen Test](https://en.wikipedia.org/wiki/Penetration_test)) is always required for new services or significant changes
+- underatke an IT Health Check (ITHC, [Penetration Test, Pen Test](https://en.wikipedia.org/wiki/Penetration_test)) for new services or significant changes
 - consider use of a version of chaos monkey e.g. [Simian Army](https://github.com/Netflix/SimianArmy) to test random instance failures
 
 ## Running application
