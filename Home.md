@@ -96,7 +96,7 @@
 
 - understand the data that will be used, its retention and removal policy
 - understand who will be accessing the service / data, with what devices via what networks / 3rd party services
-- attempt to minimise the amount of data that needs to be used
+- only store and use the minimum amount of data required to fulfil the user need
 - restrict users to only being able to view the data they need
 - do not provide interfaces that allow arbitrary querying of data
 - don’t allow bulk datasets to be downloaded or too much data made visible on a page
