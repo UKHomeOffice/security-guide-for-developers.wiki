@@ -174,7 +174,7 @@
 
 - require authentication first if possible
 - check file type, characters, size etc.
-- virus / malware scan
+- virus / malware scan, preferably in a disposable container
 - turn of exec privileges on file upload directories and ensure file is read-only
 - never send the absolute file path to the client
 
