@@ -35,7 +35,7 @@
 - protect against cross site request forgery [(CSRF)](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)) which target state-changing requests. Check standard headers to verify the request is same origin AND check a CSRF token
 - use HTTP Strict Transport Security [(HSTS)](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security_Cheat_Sheet) with e.g. a "Strict-Transport-Security: max-age=8640000; includeSubDomains" HTTP Header to protected against SSL strip attacks. Consider entering your domain into the [HSTS preload list](https://hstspreload.appspot.com/)
 - protect against [clickjacking](https://www.owasp.org/index.php/Clickjacking_Defense_Cheat_Sheet) by using the "X-Frame-Options: DENY" HTTP Header
-- Don’t use JSONP to send sensitive data. Since JSONP is valid JavaScript, it’s not protected by the same-origin policy
+- Don’t use [JSONP](http://stackoverflow.com/questions/3839966/can-anyone-explain-what-jsonp-is-in-layman-terms) to send sensitive data. Since JSONP is valid JavaScript, it’s not protected by the same-origin policy
 - do not eval any non-verified String (e.g. don't eval a String expected to contain JSON - use JSON.parse instead)
 - do not store sensitive information or session ids in [LocalStorage](https://www.sitepoint.com/html5-local-storage-revisited/) (it is always accessible via javascript)
 - use the object sessionStorage instead of localStorage if persistence longer than the browser session is not required
