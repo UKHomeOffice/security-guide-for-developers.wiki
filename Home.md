@@ -112,14 +112,13 @@
 
 ## Authentication / authorisation
 
+- refer to the [CESG password guidance](https://www.cesg.gov.uk/guidance/password-guidance-simplifying-your-approach) when deciding your password policy for users
 - if authentication is required, authenticate and authorise on every request
 - use centralised authentication controls, favour SSO
 - all authentication controls should fail securely
 - authentication failure should give no information as to which part failed - all error responses should be generic and the same
 - separate authentication and authorisation from the resource that is being requested
 - ensure every page requires a role, even if it is "guest"
-- use a password strength meter when creating a new password
-- refer to the [CESG password guidance](https://www.cesg.gov.uk/guidance/password-guidance-simplifying-your-approach) when deciding your password policy for users
 - admin / account management functions should be particularly secure
 - any credential store should only use cryptographically strong one-way salted hashes that don’t allow brute-force attacks. (use bcrypt, scrypt or PBKDF2)
 - salt length should be at least 128 bits and can be stored in db (prevents [rainbow attacks](http://security.stackexchange.com/questions/379/what-are-rainbow-tables-and-how-are-they-used))
