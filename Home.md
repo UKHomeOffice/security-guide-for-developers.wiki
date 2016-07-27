@@ -1,6 +1,6 @@
 ## Really important stuff!
 - don’t put live data on your laptop
-- only access unless under strict guidance (each service should have guidance about the rules around its usage)
+- only access live / sensitive data under strict guidance (each service should have guidance about the rules around its usage)
 - Understand the policies around where you can store source code, and do not put information such as passwords, IP addresses etc. in public repos
 
 ## Development process
