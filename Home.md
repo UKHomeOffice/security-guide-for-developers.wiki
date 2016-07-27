@@ -12,7 +12,6 @@
 
 - favour simple systems; they are easier to secure
 - [clean code](https://www.amazon.co.uk/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882) is easier to understand and reason with
-- consider using strongly typed languages e.g. Scala, Java, TypeScript
 - consider [design by contract](https://en.wikipedia.org/wiki/Design_by_contract). [Preconditions](https://en.wikipedia.org/wiki/Precondition) set input constraints, [postconditions](https://en.wikipedia.org/wiki/Postcondition) what must be true; test against these
 - reduce the attack surface by removing unnecessary code / libraries  endpoints, remove demo enabling code, default passwords etc.
 - minimise integrations, understand and protect against compromised 3rd parties (e.g. a script sourced from an untrusted 3rd party could be malicious) 
@@ -25,7 +24,7 @@
 ## General protection
 
 - be careful using &lt;script src&gt; unless you have complete control over the script that is loaded
-- only submit forms via POST, not GET
+- if submitting a form modifies data or stage, use POST not GET
 - avoid [SQL injection](https://www.owasp.org/index.php/SQL_Injection_Prevention_Cheat_Sheet) / javascript injection by ensuring all queries are [parameterised](https://www.owasp.org/index.php/Query_Parameterization_Cheat_Sheet) (and / or use e.g. an [ORM](https://en.wikipedia.org/wiki/Object-relational_mapping), [Active Record](http://www.martinfowler.com/eaaCatalog/activeRecord.html))
 - protect against cross site scripting [(XSS)] (https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet) by escaping / sanitising untrusted data using a standard security encoding library
 - protect against cross site request forgery [(CSRF)](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)) which target state-changing requests. Check standard headers to verify the request is same origin AND check a CSRF token
@@ -48,7 +47,7 @@
 ## Testing
 
 - favour [Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development) to encourage good test coverage and application design
-- test in a like-live environment as early as possible
+- test in an environment configured like live (infrastructure, replication, TLS etc.) with similar data profiles (but not with live data) as early as possible
 - any testing against live data in non prod environments (even if scrubbed / anonymised) needs appropriate signoff
 - use Continuous Integration (CI) and ensure good automated unit, integration, acceptance, smoke, performance, security tests
 - IT Health Check (ITHC, [Penetration Test, Pen Test](https://en.wikipedia.org/wiki/Penetration_test)) is always required for new services or significant changes
@@ -60,11 +59,11 @@
 - web applications must use a properly configured Web Application Firewall [(WAF)](https://www.owasp.org/index.php/Web_Application_Firewall) e.g. [NAXSI](https://github.com/nbs-system/naxsi)
 - remove unnecessary functionality and code
 - if exceptions occur, fail securely
-- monitor metrics e.g. [Sysdig](http://www.sysdig.org/), Google Analytics
+- monitor metrics e.g. [Sysdig](http://www.sysdig.org/)
 - create audit for successful and unsuccessful login attempts, unsuccessful authorisation attempts, logouts etc.
 - disable unused [HTTP methods](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html)
 - restrict all applications and services to running with the minimum set of privileges
-- isolate dev environments from production network, and allow access to dev only authorised users (dev environments can be a common attack vector)
+- isolate dev environments from the production network, and allow access to dev from authorised users only (dev environments can be a common attack vector)
 
 ## Validation
 
@@ -81,9 +80,10 @@
 
 ## Error handling and logging
 
-- do not log sensitive information (e.g. account information or session identifiers)
+- do not log sensitive information (e.g. account information or session identifiers) unless necessary
 - ensure no debugging / stack traces are displayed to the end user in production
 - use generic error messages and custom error pages in production
+- prevent tampering of logs by ensuring they are read only and do not allow deletions
 - ensure a mechanism exists to conduct log analysis
 - restrict access to logs
 
@@ -104,8 +104,8 @@
 - ensure that any proxies etc that decrypt data are secure and monitored
 - disable autocomplete on forms for sensitive fields, including passwords
 - disable client-side caching for pages containing sensitive data by using appropriate [HTTP cache headers](https://www.keycdn.com/blog/http-cache-headers/) i.e. "Cache-Control: no-store", "Expires: 0" and "Pragma: no-cache"
-- anonymise data sent to reporting tools or being used as test data
-- encrypt partially completed forms under a key held by the user
+- anonymise data (ensuring re-identification cannot take place) sent to reporting tools or being used as test data
+- consider encrypting partially completed forms under a key held by the user if you do not need to use this data
 - applications should connect to databases with different credentials for each ‘trust distinction’ e.g. user, read-only, admin, guest
 - transform ‘complex’ file formats (e.g. spreadsheets) into simpler formats that cannot have malicious code
 - do not store passwords, connection strings etc. in plain text
@@ -119,12 +119,12 @@
 - separate authentication and authorisation from the resource that is being requested
 - ensure every page requires a role, even if it is "guest"
 - use a password strength meter when creating a new password
-- require passwords to be of a minimum length and complexity (understand [password entropy](https://www.explainxkcd.com/wiki/index.php/936:_Password_Strength) which is a function of the symbol set used, uppercase / lowercase and length)
+- refer to the [CESG password guidance](https://www.cesg.gov.uk/guidance/password-guidance-simplifying-your-approach) when deciding your password policy for users
 - admin / account management functions should be particularly secure
 - any credential store should only use cryptographically strong one-way salted hashes that don’t allow brute-force attacks. (use bcrypt, scrypt or PBKDF2)
 - salt length should be at least 128 bits and can be stored in db (prevents [rainbow attacks](http://security.stackexchange.com/questions/379/what-are-rainbow-tables-and-how-are-they-used))
 - can also have ‘pepper’ - like a private key, not stored in the db, generated from a variety of values
-- password reset links should be time-limited
+- password reset links should be time-limited and one-time use only
 - prevent a user reusing a password
 - notify users when a password reset occurs
 - indicate the last attempted login to a user
@@ -133,7 +133,7 @@
 - re-authenticate users before performing any critical operation or uploading files
 - more secure: use multi-factor authentication (MFA / 2FA) to obtain one-time passwords (OTP). Favour [Google Authenticator](https://en.wikipedia.org/wiki/Google_Authenticator), [Authy](https://www.authy.com/developers/) etc. over SMS (which has weak encryption standards that allow for man-in-the-middle attacks)
 - consider introducing captcha after 2 login failures
-- lock the account after 5 login failures for at least 30 mins
+- lock the account after a number of login failures for a given period of time
 - enable all users to be force logged out (e.g. invalidating all session cookies)
 - be prepared to change the hashing mechanism; ensure you can do it in the fly when users need to log in
 
