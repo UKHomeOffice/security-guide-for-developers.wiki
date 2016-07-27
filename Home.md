@@ -1,3 +1,8 @@
+## Really important stuff!
+- don’t put live data on your laptop
+- only access unless under strict guidance (each service should have guidance about the rules around its usage)
+- Understand the policies around where you can store source code, and do not put information such as passwords, IP addresses etc. in public repos
+
 ## Development process
 
 - security should be part of the agile delivery process and be applied per story
@@ -172,11 +177,10 @@
 
 ## File uploads
 
-- require authentication first if possible
+- require authentication first if appropriate
 - check file type, characters, size etc.
 - virus / malware scan, preferably in a disposable container
 - turn of exec privileges on file upload directories and ensure file is read-only
-- never send the absolute file path to the client
 
 ## REST / API security
 
