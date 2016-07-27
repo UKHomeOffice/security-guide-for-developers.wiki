@@ -201,6 +201,7 @@
 ## Useful resources and books
 
 - [OWASP Top 10 Project](https://www.owasp.org/index.php/Category:OWASP_Top_Ten_Project)
+- [Web Application Security - A Beginner's Guide](https://www.mhprofessional.com/product.php?isbn=0071776168)
 - [Identity and Data Security for Web Developers](http://shop.oreilly.com/product/0636920044376.do)
 - [The Web Application Hacker's Handbook](http://eu.wiley.com/WileyCDA/WileyTitle/productCd-1118026470.html)
 - [HTTP protocol security considerations](https://www.w3.org/Protocols/rfc2616/rfc2616-sec15.html)
