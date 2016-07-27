@@ -106,13 +106,11 @@
 - protect caches / temp files containing sensitive data from unauthorised usage and purge them ASAP
 - use synchronous cryptography (shared secret) e.g. [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) to encrypt / decrypt your own data if its sensitive. Ensure the shared key is held securely and separately to the data
 - encode fields that have especially sentive values
-- ensure that any proxies etc that decrypt data are secure and monitored
 - disable autocomplete on forms for sensitive fields, including passwords
 - disable client-side caching for pages containing sensitive data by using appropriate [HTTP cache headers](https://www.keycdn.com/blog/http-cache-headers/) i.e. "Cache-Control: no-store", "Expires: 0" and "Pragma: no-cache"
 - anonymise data (ensuring re-identification cannot take place) sent to reporting tools or being used as test data
 - consider encrypting partially completed forms under a key held by the user if you do not need to use this data
 - applications should connect to databases with different credentials for each ‘trust distinction’ e.g. user, read-only, admin, guest
-- transform ‘complex’ file formats (e.g. spreadsheets) into simpler formats that cannot have malicious code
 - do not store passwords, connection strings etc. in plain text
 
 ## Authentication / authorisation
@@ -120,24 +118,21 @@
 - refer to the [CESG password guidance](https://www.cesg.gov.uk/guidance/password-guidance-simplifying-your-approach) when deciding your password policy for users
 - if authentication is required, authenticate and authorise on every request
 - use centralised authentication controls, favour SSO
-- all authentication controls should fail securely
+- if authentication services go down they should not give users unauthorised access
 - authentication failure should give no information as to which part failed - all error responses should be generic and the same
 - separate authentication and authorisation from the resource that is being requested
 - ensure every page requires a role, even if it is "guest"
 - admin / account management functions should be particularly secure
-- any credential store should only use cryptographically strong one-way salted hashes that don’t allow brute-force attacks. (use bcrypt, scrypt or PBKDF2)
-- salt length should be at least 128 bits and can be stored in db (prevents [rainbow attacks](http://security.stackexchange.com/questions/379/what-are-rainbow-tables-and-how-are-they-used))
-- can also have ‘pepper’ - like a private key, not stored in the db, generated from a variety of values
-- ensure default passwords have to be reset by the user
+- any credential store should only use cryptographically strong one-way salted hashes that don’t allow brute-force attacks. (use bcrypt, scrypt or PBKDF2). Salt length should be at least 128 bits and can be stored in db (prevents [rainbow attacks](http://security.stackexchange.com/questions/379/what-are-rainbow-tables-and-how-are-they-used))
+- enforce the changing of temporary or default passwords when they are used
 - password reset links should be time-limited and one-time use only
-- prevent a user reusing a password
+- prevent users from reusing a password
 - notify users when a password reset occurs
 - indicate the last attempted login to a user
-- enforce the changing of temporary passwords when they are used
 - disable remember me and do not allow the client to store credentials
 - re-authenticate users before performing any critical operation or uploading files
 - more secure: use multi-factor authentication (MFA / 2FA) to obtain one-time passwords (OTP). Favour [Google Authenticator](https://en.wikipedia.org/wiki/Google_Authenticator), [Authy](https://www.authy.com/developers/) etc. over SMS (which has weak encryption standards that allow for man-in-the-middle attacks)
-- consider introducing captcha after 2 login failures
+- consider introducing captcha after a number of login failures
 - lock the account after a number of login failures for a given period of time
 - enable all users to be force logged out (e.g. invalidating all session cookies)
 - be prepared to change the hashing mechanism; ensure you can do it in the fly when users need to log in
@@ -152,7 +147,7 @@
 - logout should always be available
 - expire session ids after a defined period (to reduce impact of session hijacking)
 - session invalidation (due to e.g. timeout, logout, expiration or unauthorised reuse) should immediately delete the session id + session data on the server and client (include a Set-Cookie directive in the response with an expiration time in the past)
-- larger datasets or sensitive data should be stored on the server
+- sensitive session data should be stored on the server
 - clear out expired server-side session data frequently
 - do not allow concurrent logins for the same user id
 - session identifiers should only be in the HTTP cookie header (not in a GET request or anywhere else)
