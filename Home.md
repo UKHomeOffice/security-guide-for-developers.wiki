@@ -56,7 +56,7 @@
 - any testing against live data in non prod environments (even if scrubbed / anonymised) needs appropriate signoff
 - use Continuous Integration (CI) and ensure good automated unit, integration, acceptance, smoke, performance, security tests
 - underatke an IT Health Check (ITHC, [Penetration Test, Pen Test](https://en.wikipedia.org/wiki/Penetration_test)) for new services or significant changes
-- consider use of a version of chaos monkey e.g. [Simian Army](https://github.com/Netflix/SimianArmy) to test random instance failures
+- consider use of a version of [chaos monkey](http://www.ibm.com/developerworks/library/a-devops4/) e.g. [Simian Army](https://github.com/Netflix/SimianArmy) to test random instance failures
 
 ## Running application
 
