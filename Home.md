@@ -1,7 +1,7 @@
 ## Really important stuff!
 - don’t put live data on any local device unless it has been signed off for such usage
 - only access live / sensitive data under strict guidance (each service should have rules around its usage)
-- understand the policies around where you should store your source code. Do not put information such as passwords, IP addresses etc. in public repos
+- understand the policies around where you should store your source code. Do not put information such as passwords, IP addresses etc. in code repositories
 
 ## Development process
 
