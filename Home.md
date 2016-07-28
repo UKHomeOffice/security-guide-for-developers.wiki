@@ -1,5 +1,5 @@
 ## Really important stuff!
-- don’t put live data on your personal device
+- don’t put live data on any local device unless it has been signed off for such usage
 - only access live / sensitive data under strict guidance (each service should have rules around its usage)
 - understand the policies around where you should store your source code. Do not put information such as passwords, IP addresses etc. in public repos
 
@@ -130,7 +130,7 @@
 - notify users when a password reset occurs
 - indicate the last attempted login to a user
 - disable remember me and do not allow the client to store credentials
-- re-authenticate users before performing any critical operation or uploading files
+- re-authenticate users before performing any critical operation such as uploading files
 - more secure: use multi-factor authentication (MFA / 2FA) to obtain one-time passwords (OTP). Favour [Google Authenticator](https://en.wikipedia.org/wiki/Google_Authenticator), [Authy](https://www.authy.com/developers/) etc. over SMS (which has weak encryption standards that allow for man-in-the-middle attacks)
 - consider introducing captcha after a number of login failures
 - lock the account after a number of login failures for a given period of time
