@@ -1,10 +1,31 @@
-## Really important stuff!
+# Security Guide for Developers
+- [Really Important stuff](#really-important-stuff)
+- [General best practices](#general-best-practices)
+  - [Development Process](#development-process)
+  - [Application Design](#application-design)
+  - [General protection](#general-protection)
+  - [Testing](#testing)
+  - [Running Application](#running-application)
+  - [Data protection](#data-protection)
+- [Application design](#application-design)
+  - [Cookies](#cookies)
+  - [Validation](#validation)
+  - [Error Handling and Logging](#error-handling-and-logging)
+  - [Authentication and Authorisation](#authentication--authorisation)
+  - [Session Management](#session-management)
+  - [Integration](#integration)
+  - [File uploads](#file-uploads)
+  - [Communication security](#communication-security)
+- [Resources](#useful-resources-and-books)
+
+# Really important stuff!
 - don’t put live data on any local device unless it has been signed off for such usage
 - only access live / sensitive data under strict guidance (each service should have rules around its usage)
 - understand the policies around where you should store your source code. Do not put information such as passwords, IP addresses etc. in code repositories
 
-## Development process
+# General best practices
 
+## Development process
 - security should be part of the agile delivery process and be applied per story
 - enforce [protected branches](https://github.com/blog/2051-protected-branches-and-required-status-checks)
 - enforce reviews via [pull requests](https://help.github.com/articles/using-pull-requests/)
