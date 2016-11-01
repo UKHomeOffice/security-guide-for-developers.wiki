@@ -1,6 +1,10 @@
 # Security Guide for Developers
 - [Really Important stuff](#really-important-stuff)
 - [Automated security testing](#automated-security-testing)
+  - [Web application security testing](#web-application-security-testing)
+  - [NodeJS security testing](#nodejs-security-testing)
+  - [Scala security testing](#scala-security-testing)
+  - [Java security testing](#java-security-testing)
 - [General best practices](#general-best-practices)
   - [Development Process](#development-process)
   - [Application Design](#application-design)
