@@ -53,6 +53,9 @@ Snyk has a CLI that you can use manually or as part of a CI pipeline. The easies
 ## Scala security testing
 This section details how to check your Scala project's dependencies for vulnerabilities.
 
+### SBT Dependency Check
+SBT Dependency Check checks your dependencies against the OWASP database of vulnerable modules. It does work but is relatively immature, so not as easy to use as Snyk. [You can find SBT dependency check here](https://github.com/albuch/sbt-dependency-check)
+
 ## Java security testing
 This section details how to check your Scala project's dependencies for vulnerabilities.
 
