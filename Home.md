@@ -1,5 +1,6 @@
 # Security Guide for Developers
 - [Really Important stuff](#really-important-stuff)
+- [Automated security testing](#automated-security-testing)
 - [General best practices](#general-best-practices)
   - [Development Process](#development-process)
   - [Application Design](#application-design)
@@ -22,6 +23,34 @@
 - don’t put live data on any local device unless it has been signed off for such usage
 - only access live / sensitive data under strict guidance (each service should have rules around its usage)
 - understand the policies around where you should store your source code. Do not put information such as passwords, IP addresses etc. in code repositories
+
+# Automated security testing
+Whilst projects will have a penetration test and IT health check, these are periodic tasks. We also encourage teams to run automated security testing tools so they can pick up security vulnerabilities much more quickly.
+
+## Web application security testing
+This section details tools that can be used to black box test your web application for common vulnerabilities.
+
+## NodeJS security testing
+This section details how to check your NodeJS project's dependencies for vulnerabilities.
+
+### Snyk
+Snyk checks your NodeJS applications dependencies for vulnerabilities. We recommend 2 ways to use Snyk:
+
+1) Github integration
+Snyk can automatically raise PRs against your repository to fix vulnerabilities, more details available here:  
+https://snyk.io/docs/github/
+
+2) Manually
+Snyk has a CLI that you can use manually or as part of a CI pipeline. The easiest way to configure this is to:
+  - Locally run **snyk wizard**
+  - The wizard will offer to add code to your package json to run snyk vulnerability testing alongside your usual npm test jobs
+  - Accept this and any CI test jobs will fail if there are new vulnerabilities
+
+## Scala security testing
+This section details how to check your Scala project's dependencies for vulnerabilities.
+
+## Java security testing
+This section details how to check your Scala project's dependencies for vulnerabilities.
 
 # General best practices
 
