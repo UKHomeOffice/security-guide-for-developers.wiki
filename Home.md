@@ -57,7 +57,8 @@ This section details how to check your Scala project's dependencies for vulnerab
 SBT Dependency Check checks your dependencies against the OWASP database of vulnerable modules. It does work but is relatively immature, so not as easy to use as Snyk. [You can find SBT dependency check here](https://github.com/albuch/sbt-dependency-check)
 
 ## Java security testing
-This section details how to check your Scala project's dependencies for vulnerabilities.
+This section details how to check your Java project's dependencies for vulnerabilities.
+OWASP provide some tools for this, which includes a command line tool as well as a maven plugin. This is essentially the same tool as SBT Dependency Check above, just more for Java. [You can find Dependency Check for Java here](https://www.owasp.org/index.php/OWASP_Dependency_Check)
 
 # General best practices
 
