@@ -31,6 +31,9 @@
 # Automated security testing
 Whilst projects will have a penetration test and IT health check, these are periodic tasks. We also encourage teams to run automated security testing tools so they can pick up security vulnerabilities much more quickly.
 
+## Important Note!! Must be a periodic job!
+Note that we highly recommend that these security testing tools are run on a regular basis, not just when code is pushed. This is because new vulnerabilities may emerge without you having made any changes to your application, and it is important that these are picked up.
+
 ## Web application security testing
 This section details tools that can be used to black box test your web application for common vulnerabilities.
 
