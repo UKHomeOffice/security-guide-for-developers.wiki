@@ -2,9 +2,9 @@
 - [Really Important stuff](#really-important-stuff)
 - [Automated security testing](#automated-security-testing)
   - [Web application security testing](#web-application-security-testing)
-  - [NodeJS security testing](#nodejs-security-testing)
-  - [Scala security testing](#scala-security-testing)
-  - [Java security testing](#java-security-testing)
+  - [NodeJS dependency security testing](#nodejs-security-testing)
+  - [Scala dependency security testing](#scala-security-testing)
+  - [Java dependency security testing](#java-security-testing)
 - [General best practices](#general-best-practices)
   - [Development Process](#development-process)
   - [Application Design](#application-design)
@@ -37,7 +37,7 @@ Note that we highly recommend that these security testing tools are run on a reg
 ## Web application security testing
 This section details tools that can be used to black box test your web application for common vulnerabilities.
 
-## NodeJS security testing
+## NodeJS dependency security testing
 This section details how to check your NodeJS project's dependencies for vulnerabilities.
 
 ### Snyk
@@ -53,13 +53,13 @@ Snyk has a CLI that you can use manually or as part of a CI pipeline. The easies
   - The wizard will offer to add code to your package json to run snyk vulnerability testing alongside your usual npm test jobs
   - Accept this and any CI test jobs will fail if there are new vulnerabilities
 
-## Scala security testing
+## Scala dependency security testing
 This section details how to check your Scala project's dependencies for vulnerabilities.
 
 ### SBT Dependency Check
 SBT Dependency Check checks your dependencies against the OWASP database of vulnerable modules. It does work but is relatively immature, so not as easy to use as Snyk. [You can find SBT dependency check here](https://github.com/albuch/sbt-dependency-check)
 
-## Java security testing
+## Java dependency security testing
 This section details how to check your Java project's dependencies for vulnerabilities.
 OWASP provide some tools for this, which includes a command line tool as well as a maven plugin. This is essentially the same tool as SBT Dependency Check above, just more for Java. [You can find Dependency Check for Java here](https://www.owasp.org/index.php/OWASP_Dependency_Check)
 
